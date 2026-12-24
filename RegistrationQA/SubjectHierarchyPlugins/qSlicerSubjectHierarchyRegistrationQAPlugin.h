@@ -31,7 +31,7 @@ class qSlicerSubjectHierarchyRegistrationQAPluginPrivate;
 
 class vtkMRMLNode;
 class vtkMRMLVolumeNode;
-class vtkMRMLAnnotationROINode;
+class vtkMRMLMarkupsROINode;
 class vtkMRMLMarkupsFiducialNode;
 class vtkMRMLSegmentationNode;
 class vtkMRMLScalarVolumeNode;
@@ -113,7 +113,7 @@ protected slots:
   void calcuateregQAForID(vtkIdType itemID, bool removeNodes);
   void updateRegNodeForCurrentNode();
   void updateRegNodeForID(vtkIdType itemID);
-  vtkMRMLAnnotationROINode* loadROI(vtkIdType itemID);
+  vtkMRMLMarkupsROINode* loadROI(vtkIdType itemID);
   vtkMRMLMarkupsFiducialNode* loadMarkups(vtkIdType itemID);
   vtkMRMLSegmentationNode* loadSegmentation(vtkIdType itemID);
   vtkMRMLRegistrationQANode* loadRegistrationQANode(vtkIdType itemID);

@@ -9,7 +9,7 @@
 // #include <vtkMRMLScalarVolumeNode.h>
 // #include <vtkMRMLVectorVolumeNode.h>
 // #include <vtkMRMLGridTransformNode.h>
-// #include <vtkMRMLAnnotationROINode.h>
+// #include <vtkMRMLMarkupsROINode.h>
 // #include <vtkMRMLMarkupsFiducialNode.h>
 // STD includes
 #include <cstdlib>
@@ -30,7 +30,7 @@ class vtkMRMLTableNode;
 class vtkMRMLTransformNode;
 class vtkMRMLGridTransformNode;
 class vtkMRMLScalarVolumeNode;
-class vtkMRMLAnnotationROINode;
+class vtkMRMLMarkupsROINode;
 class vtkMRMLMarkupsFiducialNode;
 class vtkMRMLSliceCompositeNode;
 class vtkMRMLSegmentationNode;
@@ -147,7 +147,7 @@ public:
         
         /** Create ROI around segment. If there's only one segment, ROI will be created only around it.
          */
-        vtkMRMLAnnotationROINode* CreateROIAroundSegments(vtkMRMLSegmentationNode* segmentation1Node,const char* segment1StringID,
+        vtkMRMLMarkupsROINode* CreateROIAroundSegments(vtkMRMLSegmentationNode* segmentation1Node,const char* segment1StringID,
                                                            vtkMRMLSegmentationNode* segmentation2Node,const char* segment2StringID);
         
         /** Update table with all the node names
@@ -193,13 +193,13 @@ protected:
         /** Takes two scalar volumes and calls a CLI-module to calculate mean square error 
          *  between them either on the whole volume or on the ROI, if specified.
          */
-        vtkMRMLScalarVolumeNode* CalculateAbsoluteDifference(vtkMRMLScalarVolumeNode*,vtkMRMLScalarVolumeNode*, vtkMRMLAnnotationROINode* inputROI = NULL);
+        vtkMRMLScalarVolumeNode* CalculateAbsoluteDifference(vtkMRMLScalarVolumeNode*,vtkMRMLScalarVolumeNode*, vtkMRMLMarkupsROINode* inputROI = NULL);
         
         /** Takes vector field and calls a CLI-module to calculate jacobian determinant 
          *  either on the whole vector volume or on the ROI, if specified.
          */
         vtkMRMLScalarVolumeNode* CalculateJacobian(vtkMRMLVectorVolumeNode *vectorVolume,
-                                          vtkMRMLAnnotationROINode *inputROI = NULL);
+                                          vtkMRMLMarkupsROINode *inputROI = NULL);
         /** Takes two vector fields and calls a CLI-module to calculate inverse
          *  consistency between them. The calculation is done either on the 
          *  whole vector volume or on the ROI, if specified.
@@ -207,7 +207,7 @@ protected:
          */
         vtkMRMLScalarVolumeNode* CalculateInverseConsist(vtkMRMLVectorVolumeNode *vectorVolume1,
                                                 vtkMRMLVectorVolumeNode *vectorVolume2,
-                                                vtkMRMLAnnotationROINode *inputROI=NULL);
+                                                vtkMRMLMarkupsROINode *inputROI=NULL);
 
 protected:
 	/// Parameter set MRML node
