@@ -44,7 +44,6 @@
 #include "vtkMRMLRegistrationQANode.h"
 #include <vtkSlicerVolumesLogic.h>
 #include <vtkSlicerSegmentationsModuleLogic.h>
-#include <vtkSlicerAnnotationModuleLogic.h>
 #include <vtkMRMLColorTableNode.h>
 
 // #include <vtkSlicerDoseVolumeHistogramModuleLogic.h>
@@ -56,7 +55,7 @@
 #include <vtkMRMLVectorVolumeDisplayNode.h>
 #include <vtkMRMLLabelMapVolumeDisplayNode.h>
 #include <vtkMRMLVolumeArchetypeStorageNode.h>
-#include <vtkMRMLAnnotationROINode.h>
+#include <vtkMRMLMarkupsROINode.h>
 #include <vtkSlicerMarkupsLogic.h>
 
 #include <qSlicerCoreApplication.h>
@@ -91,6 +90,7 @@
 #include <QDebug>
 #include <QStandardItem>
 #include <QAction>
+#include <QActionGroup>
 #include <QMenu>
 
 
@@ -715,7 +715,7 @@ void qSlicerSubjectHierarchyRegistrationQAPlugin::calculateJacobian(vtkIdType it
    /* Load vector for current ItemID */
    this->loadFromFilenameForItemID(itemID);
    
-//    vtkSmartPointer<vtkMRMLAnnotationROINode> ROINode;
+//    vtkSmartPointer<vtkMRMLMarkupsROINode> ROINode;
    vtkSmartPointer<vtkMRMLScene> scene = qSlicerSubjectHierarchyPluginHandler::instance()->mrmlScene();
    vtkSmartPointer<vtkMRMLScalarVolumeNode> jacobianNode;
 //    ROINode = this->loadROI(itemID);
@@ -1183,7 +1183,7 @@ vtkMRMLTableNode* qSlicerSubjectHierarchyRegistrationQAPlugin::createTable(vtkId
    return tableNode;
 }
 //---------------------------------------------------------------------------
-// vtkMRMLAnnotationROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::calculateVolumeHistogram(vtkMRMLScalarVolumeNode* scalarNode){
+// vtkMRMLMarkupsROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::calculateVolumeHistogram(vtkMRMLScalarVolumeNode* scalarNode){
 // 
 //    vtkMRMLSubjectHierarchyNode* shNode = qSlicerSubjectHierarchyPluginHandler::instance()->subjectHierarchyNode();
 //    if (!shNode)
@@ -1229,7 +1229,7 @@ vtkMRMLTableNode* qSlicerSubjectHierarchyRegistrationQAPlugin::createTable(vtkId
 // 
 // }
 //---------------------------------------------------------------------------
-vtkMRMLAnnotationROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::loadROI(vtkIdType itemID){
+vtkMRMLMarkupsROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::loadROI(vtkIdType itemID){
    Q_D(qSlicerSubjectHierarchyRegistrationQAPlugin);
    vtkMRMLSubjectHierarchyNode* shNode = qSlicerSubjectHierarchyPluginHandler::instance()->subjectHierarchyNode();
    if (!shNode)
@@ -1256,7 +1256,7 @@ vtkMRMLAnnotationROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::loadROI(v
       vtkSmartPointer<vtkMRMLNode> node; 
       node = shNode->GetItemDataNode(nodeItemID);
       if ( node ){
-         return vtkMRMLAnnotationROINode::SafeDownCast(node);
+         return vtkMRMLMarkupsROINode::SafeDownCast(node);
       }
       else{
          shNode->RemoveItemAttribute(roiItemID,
@@ -1264,7 +1264,7 @@ vtkMRMLAnnotationROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::loadROI(v
       }
    }
    
-   vtkNew<vtkSlicerAnnotationModuleLogic> logic;
+   vtkNew<vtkSlicerMarkupsLogic> logic;
    vtkSmartPointer<vtkMRMLScene> scene; 
    scene = qSlicerSubjectHierarchyPluginHandler::instance()->mrmlScene();
    logic->SetMRMLScene(scene);
@@ -1276,9 +1276,9 @@ vtkMRMLAnnotationROINode* qSlicerSubjectHierarchyRegistrationQAPlugin::loadROI(v
       return NULL;
    }
    
-   char *RoiNodeID = logic->LoadAnnotation(filePath.c_str(), d->regQALogic->ROI.c_str(), 3);
-   vtkSmartPointer<vtkMRMLAnnotationROINode> RoiNode;
-   RoiNode = vtkMRMLAnnotationROINode::SafeDownCast( scene->GetNodeByID(RoiNodeID) );
+   char *RoiNodeID = logic->LoadAnnotation(filePath.c_str(), d->regQALogic->ROI.c_str(), vtkSlicerMarkupsLogic::AnnotationROI);
+   vtkSmartPointer<vtkMRMLMarkupsROINode> RoiNode;
+   RoiNode = vtkMRMLMarkupsROINode::SafeDownCast( scene->GetNodeByID(RoiNodeID) );
    if (RoiNodeID == NULL) {
       qCritical() << Q_FUNC_INFO << ": Can't load Roi from" << filePath.c_str();
       return NULL;
@@ -1766,7 +1766,7 @@ void qSlicerSubjectHierarchyRegistrationQAPlugin::InputSelected(std::string name
       registrationQANode->SetAndObserveFiducialNodeID(associatedNode->GetID());
    }
    else if ( name.compare(d->regQALogic->ROI) == 0){
-      if (!associatedNode->IsA("vtkMRMLAnnotationROINode")){
+      if (!associatedNode->IsA("vtkMRMLMarkupsROINode")){
          qCritical() << associatedNode->GetName() << ": Not a annotation ROI node.";
       }
       registrationQANode->SetAndObserveROINodeID(associatedNode->GetID());

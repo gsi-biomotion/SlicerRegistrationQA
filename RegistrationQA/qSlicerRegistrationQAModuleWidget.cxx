@@ -735,7 +735,7 @@ void qSlicerRegistrationQAModuleWidget::saveScreenshotClicked() {
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->AbsoluteDiffPushButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -758,7 +758,7 @@ void qSlicerRegistrationQAModuleWidget::saveOutputFileClicked() {
         } catch (std::runtime_error e) {
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -777,7 +777,7 @@ void qSlicerRegistrationQAModuleWidget::absoluteDiffClicked() {
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->AbsoluteDiffPushButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -806,7 +806,7 @@ void qSlicerRegistrationQAModuleWidget::fiducialClicked() {
         } catch (std::runtime_error e) {
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -834,7 +834,7 @@ void qSlicerRegistrationQAModuleWidget::falseColor1Clicked() {
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->FalseColor1PushButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 return;
         }
         d->StillErrorLabel->setText("");
@@ -858,7 +858,7 @@ void qSlicerRegistrationQAModuleWidget::falseColor2Clicked() {
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->FalseColor2PushButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 return;
         }
         d->StillErrorLabel->setText("");
@@ -877,7 +877,7 @@ void qSlicerRegistrationQAModuleWidget::checkerboardClicked(){
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->CheckerboardPushButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -887,11 +887,11 @@ void qSlicerRegistrationQAModuleWidget::checkerboardClicked(){
 
 void qSlicerRegistrationQAModuleWidget::flickerToggle(){
         if(!flickerTimer->isActive()) {
-//              cerr << "Starting timer" << endl;
+//              std::cerr << "Starting timer" << std::endl;
                 flickerToggle1();
                 flickerTimer->start(500);
         } else {
-//              cerr << "Stopping timer" << endl;
+//              std::cerr << "Stopping timer" << std::endl;
                 flickerTimer->stop();
         }
 }
@@ -900,7 +900,7 @@ void qSlicerRegistrationQAModuleWidget::flickerToggle(){
 void qSlicerRegistrationQAModuleWidget::flickerToggle1(){
         Q_D(const qSlicerRegistrationQAModuleWidget);
 
-//      cerr << "Timer timeout" << endl;
+//      std::cerr << "Timer timeout" << std::endl;
         vtkSlicerRegistrationQALogic *logic = d->logic();
         vtkMRMLRegistrationQANode* pNode = d->logic()->GetRegistrationQANode();
 
@@ -995,7 +995,7 @@ void qSlicerRegistrationQAModuleWidget::jacobianClicked(){
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->jacobianButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -1014,7 +1014,7 @@ void qSlicerRegistrationQAModuleWidget::inverseConsistClicked(){
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->consistencyButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
@@ -1034,7 +1034,7 @@ void qSlicerRegistrationQAModuleWidget::contourButtonClicked(){
                 d->StillErrorLabel->setText(e.what());
                 d->StillErrorLabel->setVisible(true);
                 d->consistencyButton->toggle();
-                cerr << e.what() << endl;
+                std::cerr << e.what() << std::endl;
                 QApplication::restoreOverrideCursor();
                 return;
         }
