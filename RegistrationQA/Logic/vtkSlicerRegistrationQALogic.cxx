@@ -23,7 +23,7 @@
 #include <vtkMRMLVectorVolumeDisplayNode.h>
 #include <vtkMRMLModelDisplayNode.h>
 #include <vtkMRMLScalarVolumeDisplayNode.h>
-#include <vtkMRMLAnnotationROINode.h>
+#include <vtkMRMLMarkupsROINode.h>
 #include <vtkMRMLSegmentationNode.h>
 #include <vtkSlicerSegmentationsModuleLogic.h>
 #include <vtkMRMLSegmentationDisplayNode.h>
@@ -335,8 +335,8 @@ void vtkSlicerRegistrationQALogic::SaveScreenshot(const char* description) {
 	char fileName[512];
 	sprintf(fileName, "%s/%s.png", directory.c_str(), outSS.c_str());
 	
-	fileParameters["nodeID"] = screenShotNode->GetID();
-	fileParameters["fileName"] = fileName;
+	fileParameters["nodeID"] = QString(screenShotNode->GetID());
+	fileParameters["fileName"] = QString(fileName);
 	
 	
 	
@@ -744,7 +744,7 @@ void vtkSlicerRegistrationQALogic::FalseColor(bool invertColor, bool movingImage
         
         // Create display node, if it doesn't exist
         if ( !referenceVolumeDisplayNode ){
-           cout << "Here0" << endl;
+           std::cout << "Here0" << std::endl;
            referenceVolumeDisplayNode = vtkMRMLScalarVolumeDisplayNode::New();
            referenceVolumeDisplayNode->SetAndObserveColorNodeID("vtkMRMLColorTableNodeGrey");
            this->GetMRMLScene()->AddNode(referenceVolumeDisplayNode);
@@ -770,7 +770,7 @@ void vtkSlicerRegistrationQALogic::FalseColor(bool invertColor, bool movingImage
 	foregroundVolumeDisplayNode = foregroundVolume->GetScalarVolumeDisplayNode();
 	// Create display node, if it doesn't exist
         if ( !foregroundVolumeDisplayNode ){
-           cout << "Here1" << endl;
+           std::cout << "Here1" << std::endl;
            foregroundVolumeDisplayNode = vtkMRMLScalarVolumeDisplayNode::New();
            foregroundVolumeDisplayNode->SetAndObserveColorNodeID("vtkMRMLColorTableNodeGrey");
            this->GetMRMLScene()->AddNode(foregroundVolumeDisplayNode);
@@ -866,7 +866,7 @@ bool vtkSlicerRegistrationQALogic
 		minmax[2*i] = rasBounds[2*i];
 		minmax[2*i+1] = rasBounds[2*i+1];
 		if(minmax[2*i]>minmax[2*i+1]) {
-			cout << "No RAS bounds" << rasBounds[2*i] << "/" << rasBounds[2*i+1] << endl;
+			std::cout << "No RAS bounds" << rasBounds[2*i] << "/" << rasBounds[2*i+1] << std::endl;
 			minmax[2*i] = minmax[2*i+1] = 0;
 		}
 	}
@@ -943,10 +943,10 @@ void vtkSlicerRegistrationQALogic::Movie() {
    spacing = background->GetSpacing();
 
    while(pNode->GetMovieRun() && foundSlice) {
-            //cout << " runRed=" << (runState&1?"true":"false")
+            //std::cout << " runRed=" << (runState&1?"true":"false")
             //		<< " runYellow=" << (runState&2?"true":"false")
             //		<< " runGreen=" << (runState&4?"true":"false")
-            //		<< " MovieRun=" << runState << endl;
+            //		<< " MovieRun=" << runState << std::endl;
 
       int redState = pNode->GetMovieBoxRedState();
       int yellowState = pNode->GetMovieBoxYellowState();
@@ -1088,7 +1088,7 @@ bool vtkSlicerRegistrationQALogic::AbsoluteDifference(vtkMRMLRegistrationQANode*
       scene->GetNodeByID(regQAnode->GetVolumeNodeID()));
    vtkMRMLScalarVolumeNode* warpedImage = vtkMRMLScalarVolumeNode::SafeDownCast(
       scene->GetNodeByID(regQAnode->GetWarpedVolumeNodeID()));
-   vtkMRMLAnnotationROINode* inputROI = vtkMRMLAnnotationROINode::SafeDownCast(
+   vtkMRMLMarkupsROINode* inputROI = vtkMRMLMarkupsROINode::SafeDownCast(
       scene->GetNodeByID(regQAnode->GetROINodeID()));
    
    vtkMRMLScalarVolumeNode* absDiffVolume = this->CalculateAbsoluteDifference(refImage,warpedImage,inputROI);
@@ -1109,7 +1109,7 @@ bool vtkSlicerRegistrationQALogic::AbsoluteDifference(vtkMRMLRegistrationQANode*
    return true;
 }
 //---------------------------------------------------------------------------
-vtkMRMLScalarVolumeNode* vtkSlicerRegistrationQALogic::CalculateAbsoluteDifference(vtkMRMLScalarVolumeNode* referenceVolume, vtkMRMLScalarVolumeNode* warpedVolume,vtkMRMLAnnotationROINode *inputROI  ) {
+vtkMRMLScalarVolumeNode* vtkSlicerRegistrationQALogic::CalculateAbsoluteDifference(vtkMRMLScalarVolumeNode* referenceVolume, vtkMRMLScalarVolumeNode* warpedVolume,vtkMRMLMarkupsROINode *inputROI  ) {
 
         if (!this->GetMRMLScene() ) {
             vtkErrorMacro("CalculateAbsoluteDifference: Invalid scene or parameter set node!");
@@ -1167,9 +1167,9 @@ vtkMRMLScalarVolumeNode* vtkSlicerRegistrationQALogic::CalculateAbsoluteDifferen
         // Execute synchronously so that we can check the content of the file after the module execution
         checkerboardfilterCLI->cliModuleLogic()->ApplyAndWait(cmdNode);
 
-        cout << "cmdNodeStatus: " << cmdNode->GetStatus() << endl;
+        std::cout << "cmdNodeStatus: " << cmdNode->GetStatus() << std::endl;
         if(cmdNode->GetStatus() == vtkMRMLCommandLineModuleNode::CompletedWithErrors) {
-                cout << "  Error!" << endl;
+                std::cout << "  Error!" << std::endl;
                 vtkErrorMacro("Error in CLI module, see command line!");
         }
 
@@ -1195,7 +1195,7 @@ bool vtkSlicerRegistrationQALogic::Jacobian(vtkMRMLRegistrationQANode* regQAnode
    
    vtkMRMLVectorVolumeNode* vectorVolume = vtkMRMLVectorVolumeNode::SafeDownCast(
       scene->GetNodeByID(regQAnode->GetVectorVolumeNodeID()));
-   vtkMRMLAnnotationROINode* inputROI = vtkMRMLAnnotationROINode::SafeDownCast(
+   vtkMRMLMarkupsROINode* inputROI = vtkMRMLMarkupsROINode::SafeDownCast(
       scene->GetNodeByID(regQAnode->GetROINodeID()));
    
    vtkMRMLScalarVolumeNode* jacobianVolume = this->CalculateJacobian(vectorVolume,inputROI);
@@ -1217,7 +1217,7 @@ bool vtkSlicerRegistrationQALogic::Jacobian(vtkMRMLRegistrationQANode* regQAnode
 }
 //----------------------------------------------------------------------------
 vtkMRMLScalarVolumeNode* vtkSlicerRegistrationQALogic::CalculateJacobian(vtkMRMLVectorVolumeNode *vectorVolume,
-                                                        vtkMRMLAnnotationROINode *inputROI) {
+                                                        vtkMRMLMarkupsROINode *inputROI) {
 
      if (!this->GetMRMLScene()) {
              vtkErrorMacro("Can't get scene");
@@ -1305,7 +1305,7 @@ bool vtkSlicerRegistrationQALogic::InverseConsist(vtkMRMLRegistrationQANode* reg
    vtkMRMLVectorVolumeNode *vectorVolume2 = vtkMRMLVectorVolumeNode::SafeDownCast(
                         scene->GetNodeByID(
                         regQAnode->GetBackwardRegistrationQAParameters()->GetVectorVolumeNodeID()));
-   vtkMRMLAnnotationROINode* inputROI = vtkMRMLAnnotationROINode::SafeDownCast(
+   vtkMRMLMarkupsROINode* inputROI = vtkMRMLMarkupsROINode::SafeDownCast(
       scene->GetNodeByID(regQAnode->GetROINodeID()));
    
    vtkMRMLScalarVolumeNode* inverseConsistVolume = this->CalculateInverseConsist(vectorVolume1,vectorVolume2,inputROI);
@@ -1320,7 +1320,7 @@ bool vtkSlicerRegistrationQALogic::InverseConsist(vtkMRMLRegistrationQANode* reg
    return true;
 }
 //----------------------------------------------------------------------------
-vtkMRMLScalarVolumeNode* vtkSlicerRegistrationQALogic::CalculateInverseConsist(vtkMRMLVectorVolumeNode *vectorVolume1,vtkMRMLVectorVolumeNode *vectorVolume2,vtkMRMLAnnotationROINode *inputROI) {
+vtkMRMLScalarVolumeNode* vtkSlicerRegistrationQALogic::CalculateInverseConsist(vtkMRMLVectorVolumeNode *vectorVolume1,vtkMRMLVectorVolumeNode *vectorVolume2,vtkMRMLMarkupsROINode *inputROI) {
 
 	if (!this->GetMRMLScene() ) {
 		vtkErrorMacro("Inverse Consistency: Invalid scene!");
@@ -1611,7 +1611,7 @@ void vtkSlicerRegistrationQALogic::CreateROI(){
    vtkMRMLSegmentationNode* movingSegmentation = this->RegistrationQANode->GetBackwardRegistrationQAParameters()->GetSegmentationNode();
    const char* movingSegmentID = this->RegistrationQANode->GetBackwardRegistrationQAParameters()->GetSegmentID();
    
-   vtkSmartPointer<vtkMRMLAnnotationROINode> ROINode;
+   vtkSmartPointer<vtkMRMLMarkupsROINode> ROINode;
    
    ROINode = this->CreateROIAroundSegments(fixedSegmentation, fixedSegmentID, movingSegmentation, movingSegmentID);
    if (ROINode){
@@ -1623,7 +1623,7 @@ void vtkSlicerRegistrationQALogic::CreateROI(){
    }
 }
 //--- Create a ROI around one or two segments -----------------------------------------------------------
-vtkMRMLAnnotationROINode* vtkSlicerRegistrationQALogic::CreateROIAroundSegments(vtkMRMLSegmentationNode* segmentation1Node,const char* segment1StringID,
+vtkMRMLMarkupsROINode* vtkSlicerRegistrationQALogic::CreateROIAroundSegments(vtkMRMLSegmentationNode* segmentation1Node,const char* segment1StringID,
    vtkMRMLSegmentationNode* segmentation2Node,const char* segment2StringID)
 {
    if (!segmentation1Node || !segment1StringID )
@@ -1673,24 +1673,16 @@ vtkMRMLAnnotationROINode* vtkSlicerRegistrationQALogic::CreateROIAroundSegments(
    /* create ROI and add radius first, center second */
    vtkSmartPointer<vtkMRMLScene> scene; 
    scene = this->GetMRMLScene();
-   vtkSmartPointer< vtkMRMLAnnotationROINode > ROINode = vtkSmartPointer< vtkMRMLAnnotationROINode >::New();
+   vtkSmartPointer< vtkMRMLMarkupsROINode > ROINode = vtkSmartPointer< vtkMRMLMarkupsROINode >::New();
    std::string ROIName = scene->GenerateUniqueName( segment1StringID );
    scene->AddNode(ROINode);
    ROINode->SetName(ROIName.c_str());
    
    ROINode->CreateDefaultDisplayNodes();
    
-   int retVal;
+   ROINode->SetRadiusXYZ(radius1);
    
-   retVal = ROINode->SetRadiusXYZ(radius1);
-   if (!retVal){
-      qCritical() << Q_FUNC_INFO << ": Failed to set ROI Radius";
-      return NULL;
-   }
-   
-   retVal = ROINode->SetXYZ(center1);
-   
-   if (!retVal){
+   if (!ROINode->SetXYZ(center1)){
       qCritical() << Q_FUNC_INFO << ": Failed to set ROI center";
       return NULL;
    }
